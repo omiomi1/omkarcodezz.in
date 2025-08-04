@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmkarCodesEditzz - Learn Programming & Web Development</title>
+    <meta name="description" content="OmkarCodesEditzz provides free tutorials, examples, and tools for learning programming languages like Python, C++, Java, JavaScript, and more.">
+    <meta name="keywords" content="programming, learn to code, Python, C++, Java, JavaScript, web development, tutorials, examples, tools">
+    <meta name="author" content="OmkarCodesEditzz Team">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omkarcodeseditzz.com/">
+    <meta property="og:title" content="OmkarCodesEditzz - Learn Programming & Web Development">
+    <meta property="og:description" content="Your ultimate resource for programming tutorials, examples, and interactive tools.">
+    <meta property="og:image" content="https://www.omkarcodeseditzz.com/og-image.jpg"> <!-- Placeholder image -->
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.omkarcodeseditzz.com/">
+    <meta property="twitter:title" content="OmkarCodesEditzz - Learn Programming & Web Development">
+    <meta property="twitter:description" content="Your ultimate resource for programming tutorials, examples, and interactive tools.">
+    <meta property="twitter:image" content="https://www.omkarcodeseditzz.com/twitter-image.jpg"> <!-- Placeholder image -->
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81'
+                        },
+                        secondary: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            200: '#a5f3fc',
+                            300: '#67e8f9',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                            800: '#155e75',
+                            900: '#164e63'
+                        },
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="font-sans antialiased text-dark bg-light flex flex-col min-h-screen">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center relative">
+            <a href="#" class="text-2xl font-extrabold text-primary-700 tracking-tight">omkarcodeseditzz</a>
+            
+            <!-- Desktop Navigation -->
+            <ul class="hidden lg:flex items-center space-x-6 text-dark font-medium">
+                <li><a href="#languages" class="hover:text-primary-700 transition duration-300">Languages</a></li>
+                <li><a href="#features" class="hover:text-primary-700 transition duration-300">Features</a></li>
+                <li><a href="#tutorials" class="hover:text-primary-700 transition duration-300">Tutorials</a></li>
+                <li><a href="#tools" class="hover:text-primary-700 transition duration-300">Tools</a></li>
+                <li><a href="#" class="hover:text-primary-700 transition duration-300">Community</a></li>
+            </ul>
+
+            <!-- Desktop Right Side -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <button id="search-btn-desktop" class="p-2 rounded-full hover:bg-gray-100 transition duration-300 relative">
+                    <i class="fas fa-search text-gray-600 text-lg"></i>
+                    <div id="search-modal-desktop" class="absolute hidden top-full right-0 mt-2 w-72 bg-white rounded-lg shadow-lg p-3 z-50">
+                        <input type="text" placeholder="Search..." class="w-full px-4 py-2 rounded-md border border-gray-300 focus:ring-primary-500 focus:border-primary-500 transition duration-300 outline-none">
+                    </div>
+                </button>
+                <a href="#" class="px-5 py-2 rounded-full border border-primary-500 text-primary-600 hover:bg-primary-50 hover:text-primary-700 transition duration-300 font-medium">Log In</a>
+                <a href="#" class="px-5 py-2 rounded-full bg-primary-600 text-white hover:bg-primary-700 transition duration-300 font-medium shadow-md hover:shadow-lg">Sign Up</a>
+            </div>
+
+            <!-- Mobile Hamburger Menu -->
+            <div class="lg:hidden flex items-center space-x-4">
+                <button id="search-btn-mobile" class="p-2 rounded-full hover:bg-gray-100 transition duration-300">
+                    <i class="fas fa-search text-gray-600 text-lg"></i>
+                </button>
+                <button id="hamburger-menu" class="p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 transition duration-300">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Menu (Hidden by default) -->
+        <div id="mobile-menu" class="fixed inset-y-0 right-0 w-64 bg-white shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden z-40">
+            <div class="p-4 flex justify-between items-center border-b border-gray-200">
+                <span class="text-xl font-bold text-primary-700">Menu</span>
+                <button id="close-menu" class="p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col p-4 space-y-2">
+                <a href="#languages" class="block px-4 py-2 text-dark hover:bg-primary-50 hover:text-primary-700 rounded-md transition duration-300">Languages</a>
+                <a href="#features" class="block px-4 py-2 text-dark hover:bg-primary-50 hover:text-primary-700 rounded-md transition duration-300">Features</a>
+                <a href="#tutorials" class="block px-4 py-2 text-dark hover:bg-primary-50 hover:text-primary-700 rounded-md transition duration-300">Tutorials</a>
+                <a href="#tools" class="block px-4 py-2 text-dark hover:bg-primary-50 hover:text-primary-700 rounded-md transition duration-300">Tools</a>
+                <a href="#" class="block px-4 py-2 text-dark hover:bg-primary-50 hover:text-primary-700 rounded-md transition duration-300">Community</a>
+                <hr class="border-gray-200 my-2">
+                <a href="#" class="block px-4 py-2 text-primary-600 hover:bg-primary-50 hover:text-primary-700 rounded-md transition duration-300 font-medium">Log In</a>
+                <a href="#" class="block px-4 py-2 bg-primary-600 text-white hover:bg-primary-700 rounded-md transition duration-300 font-medium shadow-md">Sign Up</a>
+            </nav>
+        </div>
+
+        <!-- Mobile Search Modal (Hidden by default) -->
+        <div id="search-modal-mobile" class="fixed inset-0 bg-white transform translate-y-full transition-transform duration-300 ease-in-out lg:hidden z-40 p-4">
+            <div class="flex items-center justify-between mb-4">
+                <input type="text" placeholder="Search for tutorials, examples..." class="flex-grow px-4 py-3 rounded-md border border-gray-300 focus:ring-primary-500 focus:border-primary-500 transition duration-300 outline-none text-lg">
+                <button id="close-search-mobile" class="ml-3 p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-sm text-gray-500">Popular searches: Python, C++, JavaScript, Data Structures</p>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="hero" class="relative bg-gradient-to-br from-primary-600 to-primary-800 text-white py-20 lg:py-32 overflow-hidden">
+            <div class="absolute inset-0 bg-pattern opacity-10 pointer-events-none"></div>
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-up">
+                    Learn to Code, Build, and Innovate
+                </h1>
+                <p class="text-lg lg:text-xl max-w-3xl mx-auto mb-10 opacity-90 animate-fade-in-up delay-100">
+                    Your ultimate resource for programming tutorials, interactive examples, and powerful tools. Master Python, JavaScript, C++, and more with OmkarCodesEditzz.
+                </p>
+                <div class="space-x-4 animate-fade-in-up delay-200">
+                    <a href="#languages" class="inline-flex items-center px-8 py-4 bg-secondary-500 text-dark text-lg font-semibold rounded-full shadow-lg hover:bg-secondary-400 transform hover:scale-105 transition duration-300 ease-in-out group">
+                        Start Learning
+                        <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                    <a href="#features" class="inline-flex items-center px-8 py-4 border border-white text-white text-lg font-semibold rounded-full hover:bg-white hover:text-primary-700 transform hover:scale-105 transition duration-300 ease-in-out">
+                        Explore Features
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section id="languages" class="py-16 lg:py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center mb-12 text-dark">Popular Programming Languages</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Language Card 1: Python -->
+                    <a href="#" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition duration-300 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python Logo" class="w-12 h-12 mr-4">
+                                <h3 class="text-2xl font-bold text-primary-700">Python</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Beginner-friendly and powerful, Python is a versatile language for web development, data science, AI, and more.</p>
+                            <span class="inline-flex items-center text-primary-600 hover:underline">
+                                Start Learning Python
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Language Card 2: JavaScript -->
+                    <a href="#" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition duration-300 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="JavaScript Logo" class="w-12 h-12 mr-4">
+                                <h3 class="text-2xl font-bold text-primary-700">JavaScript</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">The language of the web, essential for front-end development, and growing rapidly for backend with Node.js.</p>
+                            <span class="inline-flex items-center text-primary-600 hover:underline">
+                                Start Learning JavaScript
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Language Card 3: C++ -->
+                    <a href="#" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition duration-300 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg" alt="C++ Logo" class="w-12 h-12 mr-4">
+                                <h3 class="text-2xl font-bold text-primary-700">C++</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">High-performance and powerful, C++ is used for game development, system programming, and competitive coding.</p>
+                            <span class="inline-flex items-center text-primary-600 hover:underline">
+                                Start Learning C++
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Language Card 4: Java -->
+                    <a href="#" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition duration-300 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center mb-4">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/Java_logo.svg/1200px-Java_logo.svg.png" alt="Java Logo" class="w-12 h-12 mr-4">
+                                <h3 class="text-2xl font-bold text-primary-700">Java</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">Robust and scalable, Java is widely used for enterprise applications, Android development, and big data.</p>
+                            <span class="inline-flex items-center text-primary-600 hover:underline">
+                                Start Learning Java
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-16 lg:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center mb-12 text-dark">Why Choose OmkarCodesEditzz?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transform hover:-translate-y-1 transition duration-300 flex flex-col items-center text-center">
+                        <div class="bg-primary-100 p-4 rounded-full mb-6">
+                            <i class="fas fa-book-reader text-primary-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-dark">Comprehensive Tutorials</h3>
+                        <p class="text-gray-600">From basics to advanced topics, our detailed tutorials guide you every step of the way.</p>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transform hover:-translate-y-1 transition duration-300 flex flex-col items-center text-center">
+                        <div class="bg-secondary-100 p-4 rounded-full mb-6">
+                            <i class="fas fa-code text-secondary-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-dark">Interactive Examples</h3>
+                        <p class="text-gray-600">Learn by doing with runnable code examples that you can experiment with directly.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transform hover:-translate-y-1 transition duration-300 flex flex-col items-center text-center">
+                        <div class="bg-primary-100 p-4 rounded-full mb-6">
+                            <i class="fas fa-tools text-primary-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-dark">Powerful Online Tools</h3>
+                        <p class="text-gray-600">Access online compilers, code playgrounds, and other utilities to enhance your learning.</p>
+                    </div>
+                    <!-- Feature Card 4 -->
+                    <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transform hover:-translate-y-1 transition duration-300 flex flex-col items-center text-center">
+                        <div class="bg-secondary-100 p-4 rounded-full mb-6">
+                            <i class="fas fa-users text-secondary-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-dark">Supportive Community</h3>
+                        <p class="text-gray-600">Join a vibrant community of learners and educators to ask questions and share knowledge.</p>
+                    </div>
+                    <!-- Feature Card 5 -->
+                    <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transform hover:-translate-y-1 transition duration-300 flex flex-col items-center text-center">
+                        <div class="bg-primary-100 p-4 rounded-full mb-6">
+                            <i class="fas fa-mobile-alt text-primary-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-dark">Mobile-Friendly Design</h3>
+                        <p class="text-gray-600">Learn on the go with our fully responsive design, optimized for all devices.</p>
+                    </div>
+                    <!-- Feature Card 6 -->
+                    <div class="bg-light rounded-xl p-8 shadow-md hover:shadow-lg transform hover:-translate-y-1 transition duration-300 flex flex-col items-center text-center">
+                        <div class="bg-secondary-100 p-4 rounded-full mb-6">
+                            <i class="fas fa-globe text-secondary-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-dark">Cross-Browser Compatible</h3>
+                        <p class="text-gray-600">Enjoy a consistent experience across all major web browsers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutorials Section -->
+        <section id="tutorials" class="py-16 lg:py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl lg:text-4xl font-bold text-center mb-12 text-dark">Featured Tutorials & Articles</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Tutorial Card 1 -->
+                    <a href="#" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition duration-300 overflow-hidden">
+                        <img src="https://via.placeholder.com/600x400/4f46e5/ffffff?text=Python+Basics" alt="Python Basics" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="inline-block bg-primary-100 text-primary-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">Python</span>
+                            <h3 class="text-xl font-bold mb-2 text-dark">Python for Beginners: Your First Program</h3>
+                            <p class="text-gray-600 text-sm mb-4">Learn the absolute basics of Python programming, from setup to your first 'Hello, World!' program.</p>
+                            <span class="inline-flex items-center text-primary-600 hover:underline">
+                                Read More
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                    <!-- Tutorial Card 2 -->
+                    <a href="#" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition duration-300 overflow-hidden">
+                        <img src="https://via.placeholder.com/600x400/06b6d4/ffffff?text=JS+DOM" alt="JavaScript DOM Manipulation" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="inline-block bg-secondary-100 text-secondary-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">JavaScript</span>
+                            <h3 class="text-xl font-bold mb-2 text-dark">Mastering DOM Manipulation with JavaScript</h3>
+                            <p class="text-gray-600 text-sm mb-4">Unlock dynamic web pages by learning how to interact with and modify the Document Object Model.</p>
+                            <span class="inline-flex items-center text-primary-600 hover:underline">
+                                Read More
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                    <!-- Tutorial Card 3 -->
+                    <a href="#" class="block bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition duration-300 overflow-hidden">
+                        <img src="https://via.placeholder.com/600x400/4f46e5/ffffff?text=C++++Data" alt="C++ Data Structures" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="inline-block bg-primary-100 text-primary-700 text-xs font-semibold px-3 py-1 rounded-full mb-3">C++</span>
+                            <h3 class="text-xl font-bold mb-2 text-dark">Essential Data Structures in C++</h3>
+                            <p class="text-gray-600 text-sm mb-4">Dive deep into fundamental data structures like arrays, linked lists, and trees with practical C++ examples.</p>
+                            <span class="inline-flex items-center text-primary-600 hover:underline">
+                                Read More
+                                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-flex items-center px-8 py-4 bg-primary-600 text-white text-lg font-semibold rounded-full shadow-lg hover:bg-primary-700 transform hover:scale-105 transition duration-300 ease-in-out">
+                        View All Tutorials
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Newsletter Section -->
+        <section class="py-16 lg:py-24 bg-gradient-to-br from-primary-700 to-primary-900 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6">Stay Updated with OmkarCodesEditzz!</h2>
+                <p class="text-lg max-w-2xl mx-auto mb-10 opacity-90">
+                    Join our newsletter to get the latest tutorials, programming news, and exclusive tips delivered straight to your inbox.
+                </p>
+                <form class="flex flex-col sm:flex-row justify-center items-center max-w-xl mx-auto space-y-4 sm:space-y-0 sm:space-x-4">
+                    <input type="email" placeholder="Enter your email address" class="w-full sm:w-2/3 px-6 py-4 rounded-full border border-white bg-white text-dark placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-secondary-400 shadow-md transition duration-300" aria-label="Email address for newsletter">
+                    <button type="submit" class="w-full sm:w-1/3 px-6 py-4 bg-secondary-500 text-dark text-lg font-semibold rounded-full shadow-lg hover:bg-secondary-400 transform hover:scale-105 transition duration-300">
+                        Subscribe Now
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-gray-300 py-12 lg:py-16">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-full md:col-span-1">
+                <a href="#" class="text-3xl font-extrabold text-white tracking-tight block mb-4">omkarcodeseditzz</a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Your go-to platform for learning programming languages and web development through comprehensive tutorials and interactive examples.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300 text-xl"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white text-lg font-semibold mb-4">Learn</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Python Tutorial</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">JavaScript Guide</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">C++ Basics</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Java Programming</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white text-lg font-semibold mb-4">Resources</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Code Playground</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Online Compilers</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Interview Prep</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white text-lg font-semibold mb-4">Company</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">About Us</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Contact</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Privacy Policy</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 text-sm">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2023 OmkarCodesEditzz. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
